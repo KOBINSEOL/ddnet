@@ -2629,6 +2629,8 @@ if(CLIENT)
     serverbrowser_http.h
     serverbrowser_ping_cache.cpp
     serverbrowser_ping_cache.h
+    ping_stabilizer.cpp
+    ping_stabilizer.h
     sixup_translate_system.cpp
     smooth_time.cpp
     smooth_time.h

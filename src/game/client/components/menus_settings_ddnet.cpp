@@ -151,6 +151,13 @@ void CMenus::RenderSettingsDDNet(CUIRect MainView)
 	Ui()->DoScrollbarOption(&g_Config.m_ClPredictionMargin, &g_Config.m_ClPredictionMargin, &Button, Localize("Prediction margin"), 1, 300);
 
 	Right.HSplitTop(20.0f, &Button, &Right);
+	if(DoButton_CheckBox(&g_Config.m_ClPingStabilizer, Localize("Ping stabilizer"), g_Config.m_ClPingStabilizer, &Button))
+	{
+		g_Config.m_ClPingStabilizer ^= 1;
+	}
+	Ui()->DoToolTip(&g_Config.m_ClPingStabilizer, &Button, Localize("Holds prediction at the recent peak ping so a jittery connection feels steady"));
+
+	Right.HSplitTop(20.0f, &Button, &Right);
 	if(DoButton_CheckBox(&g_Config.m_ClPredictEvents, Localize("Predict events (experimental)"), g_Config.m_ClPredictEvents, &Button))
 	{
 		g_Config.m_ClPredictEvents ^= 1;

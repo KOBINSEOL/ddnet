@@ -2104,7 +2104,12 @@ void CClient::ProcessServerPacket(CNetChunk *pPacket, int Conn, bool Dummy)
 			}
 
 			if(Target)
-				m_PredictedTime.Update(&m_aInputtimeMarginGraphs[Conn], Target, TimeLeft, CSmoothTime::ADJUSTDIRECTION_UP);
+			{
+				if(g_Config.m_ClPingStabilizer && Conn == g_Config.m_ClDummy)
+					Target = m_PingStabilizer.Apply(Now, Target, TimeLeft, g_Config.m_ClPingStabilizerWindow, g_Config.m_ClPingStabilizerMax);
+				if(!g_Config.m_ClPingStabilizer || Conn == g_Config.m_ClDummy)
+					m_PredictedTime.Update(&m_aInputtimeMarginGraphs[Conn], Target, TimeLeft, CSmoothTime::ADJUSTDIRECTION_UP);
+			}
 		}
 		else if(Msg == NETMSG_SNAP || Msg == NETMSG_SNAPSINGLE || Msg == NETMSG_SNAPEMPTY)
 		{
@@ -2309,6 +2314,7 @@ void CClient::ProcessServerPacket(CNetChunk *pPacket, int Conn, bool Dummy)
 						if(!Dummy)
 						{
 							m_PredictedTime.Init(GameTick * time_freq() / GameTickSpeed());
+							m_PingStabilizer.Reset();
 							m_PredictedTime.SetAdjustSpeed(CSmoothTime::ADJUSTDIRECTION_UP, 1000.0f);
 							m_PredictedTime.UpdateMargin(PredictionMargin() * time_freq() / 1000);
 						}
@@ -5448,7 +5454,8 @@ std::optional<SWarning> CClient::CurrentWarning()
 
 int CClient::MaxLatencyTicks() const
 {
-	return GameTickSpeed() + (PredictionMargin() * GameTickSpeed()) / 1000;
+	const int StabilizerMs = g_Config.m_ClPingStabilizer ? g_Config.m_ClPingStabilizerMax : 0;
+	return GameTickSpeed() + ((PredictionMargin() + StabilizerMs) * GameTickSpeed()) / 1000;
 }
 
 int CClient::PredictionMargin() const

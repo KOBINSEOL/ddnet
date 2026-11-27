@@ -4,6 +4,7 @@
 #define ENGINE_CLIENT_CLIENT_H
 
 #include "graph.h"
+#include "ping_stabilizer.h"
 #include "smooth_time.h"
 
 #include <base/hash.h>
@@ -169,6 +170,7 @@ class CClient : public IClient, public CDemoPlayer::IListener
 	// time
 	CSmoothTime m_aGameTime[NUM_DUMMIES];
 	CSmoothTime m_PredictedTime;
+	CPingStabilizer m_PingStabilizer;
 
 	// input
 	struct // TODO: handle input better
