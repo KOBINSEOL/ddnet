@@ -28,6 +28,7 @@ MACRO_CONFIG_INT(ClPredictionMargin, cl_prediction_margin, 10, 1, 300, CFGFLAG_C
 MACRO_CONFIG_INT(ClPingStabilizer, cl_ping_stabilizer, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Hold prediction at the recent peak ping so jittery connections (e.g. 100<->200 ms) feel like a steady ping")
 MACRO_CONFIG_INT(ClPingStabilizerWindow, cl_ping_stabilizer_window, 5000, 500, 30000, CFGFLAG_CLIENT | CFGFLAG_SAVE, "How long (ms) the ping stabilizer remembers the peak ping")
 MACRO_CONFIG_INT(ClPingStabilizerMax, cl_ping_stabilizer_max, 150, 0, 300, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Maximum extra latency (ms) the ping stabilizer may add")
+MACRO_CONFIG_INT(ClInputRedundancy, cl_input_redundancy, 1, 0, 3, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Send every input this many extra times and on every tick, so lost packets do not make your tee snap back (0 = off)")
 MACRO_CONFIG_INT(ClSubTickAiming, cl_sub_tick_aiming, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Send aiming data at sub-tick accuracy")
 #if defined(CONF_PLATFORM_ANDROID) || defined(CONF_PLATFORM_IOS)
 MACRO_CONFIG_INT(ClTouchControls, cl_touch_controls, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Enable ingame touch controls")

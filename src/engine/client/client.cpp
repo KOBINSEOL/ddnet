@@ -397,6 +397,10 @@ void CClient::SendInput()
 			m_aCurrentInput[i] %= 200;
 
 			SendMsg(i, &Msg, MSGFLAG_FLUSH);
+			// input redundancy: send identical copies so a single lost packet
+			// does not leave the server using an outdated input
+			for(int Copy = 0; Copy < g_Config.m_ClInputRedundancy; Copy++)
+				SendMsg(i, &Msg, MSGFLAG_FLUSH);
 			// ugly workaround for dummy. we need to send input with dummy to prevent
 			// prediction time resets. but if we do it too often, then it's
 			// impossible to use grenade with frozen dummy that gets hammered...
